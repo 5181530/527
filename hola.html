@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Motorsport – Encuentra tu Auto Ideal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --black:   #0a0a0c;
+      --dark:    #111116;
+      --surface: #18181f;
+      --border:  #2a2a35;
+      --accent:  #e8c84a;   /* gold */
+      --red:     #d63e3e;
+      --white:   #f0ede8;
+      --muted:   #7a7a8a;
+      --card-bg: #14141a;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.35;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky; top: 0; z-index: 900;
+      display: flex; align-items: center;
+      padding: 0 56px;
+      height: 72px;
+      background: rgba(10,10,12,0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; margin-right: auto;
+    }
+    .logo-icon {
+      width: 40px; height: 40px;
+      background: var(--accent);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-icon svg { width: 22px; height: 22px; fill: var(--black); }
+    .logo-text { font-family: 'Bebas Neue', cursive; font-size: 26px; letter-spacing: 2px; color: var(--white); }
+    .logo-text span { color: var(--accent); }
+
+    .nav-links { display: flex; gap: 4px; }
+    .nav-links a {
+      font-size: 13px; font-weight: 500; letter-spacing: 0.5px;
+      color: var(--muted); text-decoration: none;
+      padding: 8px 16px; border-radius: 6px;
+      transition: color .2s, background .2s;
+      cursor: pointer;
+    }
+    .nav-links a:hover { color: var(--white); background: var(--surface); }
+    .nav-links a.active { color: var(--accent); background: rgba(232,200,74,0.1); }
+
+    .nav-cta {
+      margin-left: 20px;
+      padding: 9px 22px;
+      background: var(--accent);
+      color: var(--black);
+      font-size: 13px; font-weight: 600; letter-spacing: 0.4px;
+      border: none; border-radius: 6px; cursor: pointer;
+      transition: all .3s ease;
+      text-decoration: none;
+    }
+    .nav-cta:hover { transform: scale(1.05); box-shadow: 0 0 15px rgba(232,200,74,0.4); }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      height: 620px;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(105deg, rgba(10,10,12,0.95) 38%, rgba(10,10,12,0.55) 65%, rgba(10,10,12,0.2) 100%),
+        url('https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=1600&q=80') center/cover no-repeat;
+    }
+    .hero-glow {
+      position: absolute; bottom: -60px; left: 260px;
+      width: 500px; height: 300px;
+      background: radial-gradient(ellipse, rgba(232,200,74,0.12) 0%, transparent 70%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:.6} 50%{opacity:1} }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 80px;
+      max-width: 640px;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 88px; line-height: 0.9;
+      letter-spacing: 1px;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero p { font-size: 16px; line-height: 1.65; color: rgba(240,237,232,.65); margin-bottom: 40px; }
+
+    .btn-primary {
+      padding: 14px 34px;
+      background: var(--accent); color: var(--black);
+      font-size: 14px; font-weight: 700;
+      border: none; border-radius: 8px; cursor: pointer;
+      transition: transform .15s, box-shadow .2s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(232,200,74,0.35); }
+
+    /* ─── VEHICLE SECTION ─── */
+    .vehicles { padding: 80px 80px 90px; }
+    .vehicle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      min-height: 450px;
+    }
+    .vehicle-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: all .3s ease;
+    }
+    .vehicle-card.hidden { display: none; }
+    .vehicle-card:hover { transform: translateY(-6px); border-color: var(--accent); }
+    .card-image { height: 220px; position: relative; }
+    .card-image img { width: 100%; height: 100%; object-fit: cover; }
+    .card-badge {
+        position: absolute; top: 14px; left: 14px; padding: 5px 12px;
+        font-size: 10px; font-weight: 700; text-transform: uppercase; border-radius: 4px;
+    }
+    .badge-new { background: var(--accent); color: var(--black); }
+    .badge-semi { background: #3a6bff; color: #fff; }
+    .badge-used { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+    .card-body { padding: 22px; }
+    .card-name { font-family: 'Bebas Neue', cursive; font-size: 28px; margin-bottom: 12px; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); pt: 15px; margin-top: 15px; padding-top: 15px;}
+    .card-price { font-family: 'Bebas Neue', cursive; font-size: 22px; color: var(--accent); }
+    .card-btn { padding: 8px 15px; background: transparent; border: 1px solid var(--border); color: white; border-radius: 6px; cursor: pointer; transition: 0.3s; }
+    .card-btn:hover { background: var(--white); color: var(--black); }
+
+    /* ─── MODAL (PARA INTERACTIVIDAD) ─── */
+    .modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+      display: none; align-items: center; justify-content: center; z-index: 2000;
+      backdrop-filter: blur(10px);
+    }
+    .modal-content {
+      background: var(--surface); padding: 40px; border-radius: 20px;
+      max-width: 500px; width: 90%; text-align: center; border: 1px solid var(--border);
+    }
+    .modal-content h2 { font-family: 'Bebas Neue', cursive; font-size: 40px; color: var(--accent); }
+    .close-modal { margin-top: 20px; background: var(--accent); border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold;}
+
+    /* Hamburger & Mobile */
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; }
+    .hamburger span { width: 25px; height: 2px; background: white; transition: 0.3s; }
+    
+    @media (max-width: 900px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .vehicle-grid { grid-template-columns: 1fr 1fr; }
+      .hero h1 { font-size: 60px; }
+    }
+    @media (max-width: 600px) {
+      .vehicle-grid { grid-template-columns: 1fr; }
+    }
+    
+    /* Scroll animation classes */
+    .fade-up { opacity: 0; transform: translateY(20px); transition: 0.6s all ease-out; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="logo" href="#">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L3 7v5c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V7L12 2z"/></svg>
+      </div>
+      <span class="logo-text"><span>CSS</span> Motorsport</span>
+    </a>
+    <div class="nav-links">
+      <a onclick="filterVehicles('all')" class="filter-btn active">Inicio</a>
+      <a onclick="filterVehicles('Nuevo')" class="filter-btn">Nuevos</a>
+      <a onclick="filterVehicles('Seminuevo')" class="filter-btn">Seminuevos</a>
+      <a onclick="filterVehicles('Usado')" class="filter-btn">Usados</a>
+      <a href="#servicios">Servicios</a>
+      <a onclick="showContact()">Contacto</a>
+    </div>
+    <button class="nav-cta" onclick="startQuoting()">Cotizar Ahora</button>
+    <button class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Concesionaria Premium</div>
+      <h1>Encuentra<br>tu <em>Auto</em><br>Ideal</h1>
+      <p>Explora nuestro catálogo exclusivo con más de 300 unidades certificadas.</p>
+      <div class="hero-actions">
+        <a href="#vehiculos" class="btn-primary">Ver Inventario</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="vehicles" id="vehiculos">
+    <div class="section-title" style="font-family: 'Bebas Neue'; font-size: 50px; margin-bottom: 30px;">Catálogo Seleccionado</div>
+    <div class="vehicle-grid" id="grid">
+      <div class="vehicle-card fade-up" data-type="Nuevo">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=700" alt="Toyota">
+          <span class="card-badge badge-new">Nuevo</span>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Corolla Cross GR</div>
+          <div class="card-footer">
+            <div class="card-price">$489,900</div>
+            <button class="card-btn" onclick="openDetails('Corolla Cross GR', '$489,900')">Detalles</button>
+          </div>
+        </div>
+      </div>
+      <div class="vehicle-card fade-up" data-type="Seminuevo">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=700" alt="VW">
+          <span class="card-badge badge-semi">Seminuevo</span>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Tiguan Highline</div>
+          <div class="card-footer">
+            <div class="card-price">$398,000</div>
+            <button class="card-btn" onclick="openDetails('Tiguan Highline', '$398,000')">Detalles</button>
+          </div>
+        </div>
+      </div>
+      <div class="vehicle-card fade-up" data-type="Usado">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=700" alt="Honda">
+          <span class="card-badge badge-used">Usado</span>
+        </div>
+        <div class="card-body">
+          <div class="card-name">CR-V Sport</div>
+          <div class="card-footer">
+            <div class="card-price">$298,500</div>
+            <button class="card-btn" onclick="openDetails('CR-V Sport', '$298,500')">Detalles</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal" id="infoModal">
+    <div class="modal-content">
+      <h2 id="modalTitle">Detalles</h2>
+      <p id="modalText" style="margin: 20px 0; color: var(--muted);"></p>
+      <p id="modalPrice" style="font-size: 24px; color: var(--accent); font-weight: bold;"></p>
+      <button class="close-modal" onclick="closeModal()">Cerrar Ventana</button>
+    </div>
+  </div>
+
+  <footer style="padding: 40px; text-align: center; border-top: 1px solid var(--border);">
+    <div class="logo-text" style="margin-bottom: 10px;"><span>CSS</span> Motorsport</div>
+    <p style="color: var(--muted); font-size: 12px;">© 2026 Prototipo Interactivo para Proyecto Académico.</p>
+  </footer>
+
+  <script>
+    // 1. Efecto de aparición al hacer scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // 2. Sistema de Filtros (Interactivo)
+    function filterVehicles(type) {
+      const cards = document.querySelectorAll('.vehicle-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+      
+      // Actualizar botones
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      cards.forEach(card => {
+        card.style.display = (type === 'all' || card.getAttribute('data-type') === type) ? 'block' : 'none';
+      });
+    }
+
+    // 3. Modales Interactivos
+    const modal = document.getElementById('infoModal');
+    
+    function openDetails(name, price) {
+      document.getElementById('modalTitle').innerText = name;
+      document.getElementById('modalText').innerText = "Este vehículo ha pasado por una inspección de 150 puntos y cuenta con garantía extendida de CSS Motorsport.";
+      document.getElementById('modalPrice').innerText = "Precio especial: " + price;
+      modal.style.display = 'flex';
+    }
+
+    function startQuoting() {
+      document.getElementById('modalTitle').innerText = "Simulador de Crédito";
+      document.getElementById('modalText').innerText = "Inicia tu proceso ahora. ¿Deseas aplicar para un crédito con 10% de enganche?";
+      document.getElementById('modalPrice').innerText = "Respuesta en < 5 min";
+      modal.style.display = 'flex';
+    }
+
+    function showContact() {
+      alert("📍 Ubicación: Av. Motorsport 500\n📞 Tel: 55-4433-2211\n📧 Email: ventas@cssmotorsport.com");
+    }
+
+    function closeModal() {
+      modal.style.display = 'none';
+    }
+
+    // Cerrar modal si se hace clic fuera
+    window.onclick = function(event) {
+      if (event.target == modal) closeModal();
+    }
+  </script>
+</body>
+</html>
